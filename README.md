@@ -12,14 +12,16 @@
 
 ## 1. 安装
 
-前置：DSH `0.2.2-rc.5`（web profile）、Node ≥ 22。
+前置：DSH `0.2.2-rc.5`（web profile）、Node ≥ 22。以下构建命令在装有 DSH 的容器中执行，宿主依赖位于 `/opt/dsh/node_modules`。客户端自行注册 7 个远程方法，无需额外补丁。
 
 ### 0. 取源码并构建
 
 ```bash
 git clone https://github.com/dev2019zheng/dsh-x-studio.git
 cd dsh-x-studio
-npm install
+npm ci --ignore-scripts
+# 在 DSH 容器中使用宿主提供的 rc.5 类型和服务接口
+test -d node_modules/@deepseek-ai || ln -s /opt/dsh/node_modules/@deepseek-ai node_modules/@deepseek-ai
 npm run build     # 产出 lib/index.js、lib/client.js、lib/mock/*
 ```
 

@@ -86,8 +86,26 @@ const xStudio = {
   },
 }
 
+let mounted = false
 const fakeCtx = {
-  remote: { xStudio },
+  plugin: run => run(fakeCtx),
+  remote: {
+    async $mount({ descriptors }) {
+      assert.deepEqual(Array.from(descriptors, d => d.method).sort(), Object.keys(xStudio).sort())
+      for (const d of descriptors) {
+        assert.equal(d.namespace, 'xStudio')
+        assert.deepEqual(Array.from(d.parameters, p => p.wire), d.method === 'state' ? [] : ['request'])
+      }
+      mounted = true
+    },
+    get xStudio() {
+      assert.ok(mounted, 'namespace must be mounted before injection')
+      return Object.fromEntries(Object.entries(xStudio).map(([name, fn]) => [name, async (...args) => {
+        assert.equal(args.length, name === 'state' ? 0 : 1)
+        return { ok: true, value: await fn(...args) }
+      }]))
+    },
+  },
   effect(fn, label) {
     effects.push(label)
     const disposer = fn()
@@ -124,6 +142,13 @@ const panel = byName.get('main')
 assert.ok(panel, 'the Bread panel occupies main')
 assert.equal(panel.options.key, 'x-studio', 'the panel key is stable and unique')
 assert.equal(panel.options.locale, 'xStudio', 'the panel speaks this namespace')
+
+const controller = panel.options.inject().hooks.panel
+const snapshot = controller.getSnapshot()
+assert.equal(snapshot.connection?.status, 'disconnected')
+assert.equal(snapshot.phase, 'ready')
+assert.equal(snapshot.items.length, 0)
+controller.dispose()
 
 const row = byName.get('sidebar.panellist')
 assert.ok(row, 'the sidebar row is registered')

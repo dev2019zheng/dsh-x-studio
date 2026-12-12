@@ -473,6 +473,7 @@ export function createPanelController(): PanelController {
       remote = next
       emit({ host: 'present' })
       if (snapshot.connection === null) void readState()
+      if (started) void readFeed('replace')
     },
     detach: () => {
       remote = undefined

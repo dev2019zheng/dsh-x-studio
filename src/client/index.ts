@@ -21,9 +21,10 @@ import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
+import { bindStudio, contribution } from './rc5.ts'
 import { createPanelController } from './controller.ts'
 import { XStudioIcon } from './icon.tsx'
-import { LOCALE_NAMESPACE, PANEL_ID, SETTINGS_NAMESPACE, type XStudioConfig, type XStudioRemote } from './contract.ts'
+import { LOCALE_NAMESPACE, PANEL_ID, SETTINGS_NAMESPACE, type XStudioConfig } from './contract.ts'
 import { en, zh } from './locales.ts'
 import { Panel } from './panel.tsx'
 import { Settings } from './settings.tsx'
@@ -49,22 +50,15 @@ export function apply(ctx: ClientContext): void {
   ctx.effect(() => ctx.locale.register(LOCALE_NAMESPACE, { zh, en }), 'dsh-x-studio: dictionaries')
   ctx.effect(() => installStyles(), 'dsh-x-studio: stylesheet')
 
-  // The Host arrives or leaves with the socket, and the panel follows it rather
-  // than assuming a service that the other half may not have provided.
+  controller.start()
   ctx.inject(['remote'], (scope) => {
-    scope.inject(['remote.xStudio'], (inner) => {
-      scope.effect(() => {
-        const namespace = (inner.remote as unknown as Record<string, XStudioRemote | undefined>).xStudio
-        if (namespace === undefined) {
-          controller.detach()
-          return () => {}
-        }
-        controller.attach(namespace)
-        controller.start()
-        return () => {
-          controller.detach()
-        }
-      }, 'dsh-x-studio: host binding')
+    scope.plugin(async owner => {
+      await owner.remote.$mount(contribution)
+      owner.inject(['remote.xStudio'], inner => {
+        const api = (inner.remote as unknown as { xStudio: Parameters<typeof bindStudio>[0] }).xStudio
+        controller.attach(bindStudio(api))
+        inner.effect(() => () => controller.detach(), 'dsh-x-studio: host binding')
+      })
     })
   })
 

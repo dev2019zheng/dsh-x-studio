@@ -3,6 +3,11 @@
 本文件记录 dsh-x-studio 的变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## 未发布
+
+- 修复 DSH 0.2.2-rc.5 下活动面板一直加载的问题。客户端挂载 7 个远程方法后再读取连接状态，未连接时可重试。
+- 将客户端构建所需的 zod 固定为开发依赖，客户端不再依赖宿主提供 zod。
+
 ## [0.1.0] — 2026-12-12
 
 首发。目标是「装得上、连得通、花了多少看得见」，并自带一个不联网的 Mock X 以便先看效果。

@@ -71,7 +71,8 @@
     "@types/node": "^22.10.0",
     "@types/react": "^18.3.12",
     "esbuild": "^0.25.0",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "zod": "4.6.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "*",
