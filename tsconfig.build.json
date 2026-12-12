@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationMap": false,
+    "rewriteRelativeImportExtensions": true,
+    "stripInternal": true,
+    "outDir": "lib",
+    "rootDir": "src"
+  },
+  "include": [
+    "src/index.ts",
+    "src/service.ts",
+    "src/tools.ts",
+    "src/config.ts",
+    "src/shared/**/*.ts",
+    "src/store/**/*.ts",
+    "src/x/**/*.ts"
+  ],
+  "exclude": [
+    "src/client/**",
+    "lib/**",
+    "node_modules/**",
+    "test/**"
+  ]
+}

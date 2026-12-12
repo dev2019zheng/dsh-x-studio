@@ -1,0 +1,12 @@
+{
+  "dismiss": "clicked",
+  "boot": true,
+  "bootRow": 4,
+  "sidebar": "[{\"tag\":\"SPAN\",\"cls\":\"hHd-Xa_panelTitle hHd-Xa_wide\",\"panel\":null}]",
+  "open": "clicked",
+  "panel": "{\"slotMain\":true,\"panelInMain\":false,\"label\":\"Bread\",\"text\":\"Bread\"}",
+  "settingsSeat": "no-settings-trigger",
+  "settingsText": "LINK ACTIVE\nNew Session\nPlugins\nPlugin Market\nAutomation tasks\nContext Insights\nTeams\n▤\n记忆\nBread\nMore\nWorkspaces\nmk-money\ndsh-work\nNew Session\n/agent-teams 制作个可以显示 openc\n2 subagents running\n推特 Agent 插件调研方案\nRunning\n获取EPUB电子书资源\nless后缀单词及含义\n美国甜甜圈的故事\nShow 23 more sessions\nnode\nUngrouped\nMore\nLOW\nBread\nX Studio\nPull from X\nAll\nPosts\nSearches\nReads\nErrors\n$0.000 spent\nshowing 0 / 0\n5 plugin updates available. Open Plugin Market to review.\ndsh-purge\nORCA LINK STANDBY",
+  "settingsHasXStudio": true,
+  "exceptions": []
+}

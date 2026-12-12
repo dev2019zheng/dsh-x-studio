@@ -1,0 +1,155 @@
+{
+  "started_at": "2026-12-12T09:09:04.599Z",
+  "finished_at": "2026-12-12T09:09:06.647Z",
+  "node": "v24.22.3",
+  "root": "/home/node/dsh-work/x-studio",
+  "total": 16,
+  "passed": 16,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "H1a",
+      "title": "askable approval + denied ⇒ XST_APPROVAL_REJECTED and no post",
+      "ok": true,
+      "ms": 19,
+      "detail": {
+        "note": "no post reached X"
+      }
+    },
+    {
+      "id": "H1b",
+      "title": "askable approval + allowed-once ⇒ post is created",
+      "ok": true,
+      "ms": 50,
+      "detail": {
+        "note": "id 1900000000000000001"
+      }
+    },
+    {
+      "id": "H1c",
+      "title": "non-askable (no agent) + no confirmation ⇒ XST_APPROVAL_REQUIRED, nothing sent",
+      "ok": true,
+      "ms": 15,
+      "detail": {
+        "note": "error event logged"
+      }
+    },
+    {
+      "id": "H2a",
+      "title": "remote postCreate without a confirmation ⇒ XST_APPROVAL_REQUIRED",
+      "ok": true,
+      "ms": 10,
+      "detail": {
+        "note": "refused before the network"
+      }
+    },
+    {
+      "id": "H2b",
+      "title": "remote postCreate with confirmed ⇒ posted (panel path)",
+      "ok": true,
+      "ms": 46,
+      "detail": {
+        "note": "id 1900000000000000002"
+      }
+    },
+    {
+      "id": "H2c",
+      "title": "remoteAccess.allows=false ⇒ XST_ACCESS_DENIED, nothing sent",
+      "ok": true,
+      "ms": 1,
+      "detail": {
+        "note": "denied by allows()"
+      }
+    },
+    {
+      "id": "H2d",
+      "title": "no remoteAccess service ⇒ XST_ACCESS_DENIED (no_access_service), nothing sent",
+      "ok": true,
+      "ms": 154,
+      "detail": {
+        "note": "fail-closed without the service"
+      }
+    },
+    {
+      "id": "H4a",
+      "title": "callback with a wrong state ⇒ 400 and the grant is not stored",
+      "ok": true,
+      "ms": 311,
+      "detail": {
+        "note": "<!doctype html><meta charset=\"utf-8\"><title>X Studio</title>"
+      }
+    },
+    {
+      "id": "H4b",
+      "title": "bare callback (no code, no error) ⇒ 400 and no settlement",
+      "ok": true,
+      "ms": 5,
+      "detail": {
+        "note": "<!doctype html><meta charset=\"utf-8\"><title>X Studio</title>"
+      }
+    },
+    {
+      "id": "H4c",
+      "title": "a valid round trip still completes after the negatives",
+      "ok": true,
+      "ms": 124,
+      "detail": {
+        "note": "connected as @mockdev"
+      }
+    },
+    {
+      "id": "M4",
+      "title": "auth.json is 0600; non-secret state stays 0644; the directory is 0700",
+      "ok": true,
+      "ms": 1,
+      "detail": {
+        "note": "{\"auth.json\":\"100600\",\"events.json\":\"100644\",\"usage.json\":\"100644\",\"dir\":\"40700\"}"
+      }
+    },
+    {
+      "id": "M1",
+      "title": "an expired access token refreshes without losing the refresh token",
+      "ok": true,
+      "ms": 32,
+      "detail": {
+        "note": "refresh event seq 8, rotated=false"
+      }
+    },
+    {
+      "id": "M2",
+      "title": "disconnect(keep_events) keeps the log, then reconnect works",
+      "ok": true,
+      "ms": 144,
+      "detail": {
+        "note": "9 → 10 events"
+      }
+    },
+    {
+      "id": "M3a",
+      "title": "monthly Post-read cap refuses a page that would cross it",
+      "ok": true,
+      "ms": 132,
+      "detail": {
+        "note": "XST_MONTHLY_CAP_REACHED"
+      }
+    },
+    {
+      "id": "M3b",
+      "title": "override_monthly_cap=true lets the same read through",
+      "ok": true,
+      "ms": 188,
+      "detail": {
+        "note": "10 posts read past a cap of 3"
+      }
+    },
+    {
+      "id": "H5",
+      "title": "client_secret_env is sent as Basic auth on the token request, never in the body",
+      "ok": true,
+      "ms": 137,
+      "detail": {
+        "note": "Basic <redacted>"
+      }
+    }
+  ]
+}

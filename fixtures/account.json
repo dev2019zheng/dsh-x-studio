@@ -1,0 +1,17 @@
+{
+  "id": "1234567890",
+  "name": "Mock Dev",
+  "username": "mockdev",
+  "protected": false,
+  "verified": false,
+  "description": "Fixture account for dsh-x-studio mock mode",
+  "location": "Mockville",
+  "profile_image_url": "https://pbs.twimg.com/profile_images/mock/avatar_normal.png",
+  "created_at": "2020-01-01T00:00:00.000Z",
+  "public_metrics": {
+    "followers_count": 42,
+    "following_count": 7,
+    "tweet_count": 128,
+    "listed_count": 1
+  }
+}

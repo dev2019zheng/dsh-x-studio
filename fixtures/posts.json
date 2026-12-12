@@ -1,0 +1,168 @@
+[
+  {
+    "id": "1900000000000000101",
+    "text": "Building a dsh plugin today. #dsh",
+    "created_at": "2026-12-11T08:00:00.000Z",
+    "author_id": "1001",
+    "lang": "en",
+    "keywords": ["dsh", "plugin"],
+    "public_metrics": {
+      "retweet_count": 2,
+      "reply_count": 1,
+      "like_count": 18,
+      "quote_count": 0,
+      "bookmark_count": 3,
+      "impression_count": 1200
+    }
+  },
+  {
+    "id": "1900000000000000102",
+    "text": "dsh plugin tips: keep it stateless",
+    "created_at": "2026-12-11T09:00:00.000Z",
+    "author_id": "1002",
+    "lang": "en",
+    "keywords": ["dsh", "plugin"],
+    "public_metrics": {
+      "retweet_count": 1,
+      "reply_count": 0,
+      "like_count": 9,
+      "quote_count": 0,
+      "bookmark_count": 1,
+      "impression_count": 640
+    }
+  },
+  {
+    "id": "1900000000000000103",
+    "text": "Random thoughts about coffee",
+    "created_at": "2026-12-11T10:00:00.000Z",
+    "author_id": "1001",
+    "lang": "en",
+    "keywords": ["coffee"],
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 4,
+      "quote_count": 0,
+      "bookmark_count": 0,
+      "impression_count": 220
+    }
+  },
+  {
+    "id": "1900000000000000104",
+    "text": "Shipping my dsh timeline panel: https://example.com/x-studio",
+    "created_at": "2026-12-11T11:00:00.000Z",
+    "author_id": "1234567890",
+    "lang": "en",
+    "keywords": ["dsh", "panel", "links"],
+    "public_metrics": {
+      "retweet_count": 3,
+      "reply_count": 2,
+      "like_count": 27,
+      "quote_count": 1,
+      "bookmark_count": 5,
+      "impression_count": 2100
+    }
+  },
+  {
+    "id": "1900000000000000105",
+    "text": "Repost of the dsh release notes",
+    "created_at": "2026-12-11T12:00:00.000Z",
+    "author_id": "1002",
+    "lang": "en",
+    "keywords": ["dsh", "repost"],
+    "referenced_tweets": [
+      { "type": "retweeted", "id": "1900000000000000101" }
+    ],
+    "public_metrics": {
+      "retweet_count": 6,
+      "reply_count": 0,
+      "like_count": 12,
+      "quote_count": 2,
+      "bookmark_count": 2,
+      "impression_count": 980
+    }
+  },
+  {
+    "id": "1900000000000000106",
+    "text": "@alice great work on the dsh plugin",
+    "created_at": "2026-12-11T13:00:00.000Z",
+    "author_id": "1234567890",
+    "lang": "en",
+    "keywords": ["dsh", "plugin", "reply"],
+    "referenced_tweets": [
+      { "type": "replied_to", "id": "1900000000000000101" }
+    ],
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 1,
+      "like_count": 7,
+      "quote_count": 0,
+      "bookmark_count": 0,
+      "impression_count": 410
+    }
+  },
+  {
+    "id": "1900000000000000107",
+    "text": "Weekend note: reading more source code",
+    "created_at": "2026-12-11T14:00:00.000Z",
+    "author_id": "1234567890",
+    "lang": "en",
+    "keywords": ["reading"],
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 3,
+      "quote_count": 0,
+      "bookmark_count": 1,
+      "impression_count": 180
+    }
+  },
+  {
+    "id": "1900000000000000108",
+    "text": "Another dsh experiment with caching",
+    "created_at": "2026-12-11T15:00:00.000Z",
+    "author_id": "1001",
+    "lang": "en",
+    "keywords": ["dsh", "caching"],
+    "public_metrics": {
+      "retweet_count": 1,
+      "reply_count": 0,
+      "like_count": 11,
+      "quote_count": 0,
+      "bookmark_count": 2,
+      "impression_count": 760
+    }
+  },
+  {
+    "id": "1900000000000000109",
+    "text": "Cost notes: owned read is five times cheaper",
+    "created_at": "2026-12-11T16:00:00.000Z",
+    "author_id": "1234567890",
+    "lang": "en",
+    "keywords": ["cost"],
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 5,
+      "quote_count": 0,
+      "bookmark_count": 4,
+      "impression_count": 320
+    }
+  },
+  {
+    "id": "1900000000000000110",
+    "text": "Mock mode is a first-class citizen",
+    "created_at": "2026-12-11T17:00:00.000Z",
+    "author_id": "1234567890",
+    "lang": "en",
+    "keywords": ["mock"],
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 8,
+      "quote_count": 0,
+      "bookmark_count": 2,
+      "impression_count": 530
+    }
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "unauthorized": {
+    "title": "Unauthorized",
+    "type": "https://api.x.com/2/problems/unauthorized",
+    "detail": "Unauthorized"
+  },
+  "forbidden": {
+    "title": "Forbidden",
+    "type": "https://api.x.com/2/problems/forbidden",
+    "detail": "You are not allowed to perform this action."
+  },
+  "invalidRequest": {
+    "title": "Invalid Request",
+    "type": "https://api.x.com/2/problems/invalid-request",
+    "detail": "One or more parameters to your request was invalid."
+  },
+  "rateLimited": {
+    "title": "Too Many Requests",
+    "type": "https://api.x.com/2/problems/rate-limit-exceeded",
+    "detail": "Too Many Requests"
+  },
+  "balanceBlocked": {
+    "title": "Account Access Blocked",
+    "type": "https://api.x.com/2/problems/account-access-blocked",
+    "detail": "Your account balance is exhausted; all API requests are blocked until the balance is cleared."
+  },
+  "notFound": {
+    "title": "Not Found Error",
+    "type": "https://api.x.com/2/problems/resource-not-found",
+    "detail": "Sorry, that page does not exist."
+  },
+  "internalError": {
+    "title": "Internal Server Error",
+    "type": "https://api.x.com/2/problems/internal-error",
+    "detail": "Internal server error"
+  },
+  "unsupported": {
+    "title": "Not Found Error",
+    "type": "https://api.x.com/2/problems/resource-not-found",
+    "detail": "Mock X API does not implement this endpoint."
+  },
+  "methodNotAllowed": {
+    "title": "Method Not Allowed",
+    "type": "https://api.x.com/2/problems/method-not-allowed",
+    "detail": "The request method is not supported for this endpoint."
+  },
+  "payloadTooLarge": {
+    "title": "Request Entity Too Large",
+    "type": "https://api.x.com/2/problems/request-entity-too-large",
+    "detail": "Request body is too large for the mock server."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "X Studio",
+    "description": "把 X（Twitter）接进 DSH：发帖、搜索、读自己的时间线，并把帖子聚合进「面包」面板。默认走 Mock，不需要账号也不花钱；用自己的开发者应用走 OAuth2 PKCE，凭据只落在本机 ~/.dsh/x-studio/auth.json（0600）。",
+    "detail": "DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "X Studio",
+    "description": "Bring X (Twitter) into DSH: post, search, read your own timeline, and gather it all on the Bread panel. Mock runs by default — no account, no spend; the real path uses OAuth2 PKCE with your own developer app and keeps credentials on this machine only, at ~/.dsh/x-studio/auth.json (0600).",
+    "detail": "DETAIL.md"
+  }
+}

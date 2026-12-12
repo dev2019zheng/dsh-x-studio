@@ -1,0 +1,17 @@
+# dsh-x-studio bundle layer.
+#
+# One Host plugin entry: it registers the `xStudio` Remote service, the 9 `xst_*`
+# tools, the self-managed store under $DSH_HOME/x-studio, and (in web profiles)
+# the client bundle declared by `dsh.client` in package.json.
+#
+# Runtime switch for the offline Mock X server (no network, no real account):
+#   DSH_X_STUDIO_MOCK=1
+# or the plugin config `mock: true` in the profile's own cordis.patch.yml:
+#
+#   - id: x-studio
+#     config:
+#       mock: true
+#       mock_autostart: true
+- insert:
+    - id: x-studio
+      name: dsh-x-studio

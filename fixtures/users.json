@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1001",
+    "name": "Alice",
+    "username": "alice",
+    "protected": false,
+    "profile_image_url": "https://pbs.twimg.com/profile_images/mock/alice_normal.png"
+  },
+  {
+    "id": "1002",
+    "name": "Bob",
+    "username": "bob",
+    "protected": false,
+    "profile_image_url": "https://pbs.twimg.com/profile_images/mock/bob_normal.png"
+  }
+]

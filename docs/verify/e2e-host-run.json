@@ -1,0 +1,230 @@
+{
+  "kind": "x-studio-host-e2e",
+  "started_at": "2026-12-12T07:55:15.831Z",
+  "finished_at": "2026-12-12T07:55:34.876Z",
+  "duration_ms": 19045,
+  "node": "v24.22.3",
+  "bundle": "/home/node/dsh-work/x-studio/lib/index.js",
+  "mock": {
+    "url": "http://127.0.0.1:37977",
+    "pid": 118348,
+    "counts": {
+      "requests": 14,
+      "data_requests": 0,
+      "created_posts": 0,
+      "server_errors_left": 2,
+      "rate_limited_fired": false
+    }
+  },
+  "store_dir": "/tmp/xst-e2e-LsukYG",
+  "totals": {
+    "cases": 19,
+    "passed": 19,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "E01",
+      "title": "bundle exports and registers the nine tools",
+      "ok": true,
+      "ms": 15,
+      "detail": {
+        "note": "xst_activity xst_connect xst_disconnect xst_me xst_post xst_search xst_status xst_timeline xst_user_tweets"
+      }
+    },
+    {
+      "id": "E02",
+      "title": "initial status is disconnected in mock mode",
+      "ok": true,
+      "ms": 3,
+      "detail": {
+        "note": "disconnected, warnings=1"
+      }
+    },
+    {
+      "id": "E03",
+      "title": "connect returns a pending authorization against the Mock authorize endpoint",
+      "ok": true,
+      "ms": 6,
+      "detail": {
+        "note": "http://127.0.0.1:33163/callback",
+        "authorize_url": "http://127.0.0.1:37977/i/oauth2/authorize?response_type=code&client_id=mock-client-id&redirect_uri=http%3A%2F%2F127.0.0.1%3A33163%2Fcallback&scope=tweet.read+tweet.write+users.read+offline.access&state=tpwrYuW0S3dfIXSpY2Cc-r8I8Q5quhN99olvePWrC6I&code_challenge=JzVgAR7D8lPZB8uXboWxEYVTGs-yxNfVFuJeBKPE-rU&code_challenge_method=S256"
+      }
+    },
+    {
+      "id": "E04",
+      "title": "the loopback callback completes the OAuth round trip and stores a grant",
+      "ok": true,
+      "ms": 358,
+      "detail": {
+        "note": "connected; callback \"<!doctype html><meta charset=\"utf-8\"><title>X Studio</title><p>Authorization received. You can close this tab and return to DeepSeek Harness.</p>\"",
+        "token_summary": {
+          "expires_at": "2026-12-12T09:55:16.366Z",
+          "scopes": [
+            "tweet.read",
+            "tweet.write",
+            "users.read",
+            "offline.access"
+          ],
+          "has_refresh_token": true
+        },
+        "auth_mode": "100600"
+      }
+    },
+    {
+      "id": "E05",
+      "title": "xst_me reports the mock account and bills one user read ($0.010)",
+      "ok": true,
+      "ms": 29,
+      "detail": {
+        "note": "@mockdev id=1234567890 $0.01"
+      }
+    },
+    {
+      "id": "E06",
+      "title": "xst_search returns a fixed page and charges $0.005 per post",
+      "ok": true,
+      "ms": 31,
+      "detail": {
+        "note": "1 posts, $0.005",
+        "ids": [
+          "1900000000000000110"
+        ],
+        "next_token": null
+      }
+    },
+    {
+      "id": "E07",
+      "title": "xst_timeline uses the owned-price endpoint ($0.001 per post)",
+      "ok": true,
+      "ms": 27,
+      "detail": {
+        "note": "5 posts, $0.004"
+      }
+    },
+    {
+      "id": "E08",
+      "title": "xst_user_tweets me=true stays on the owned tier",
+      "ok": true,
+      "ms": 32,
+      "detail": {
+        "note": "4 posts, $0.002 (same-day dedupe: 2)"
+      }
+    },
+    {
+      "id": "E09",
+      "title": "xst_post blocked by approval sends nothing and logs an error event",
+      "ok": true,
+      "ms": 12,
+      "detail": {
+        "note": "created_posts unchanged at 0; event 7"
+      }
+    },
+    {
+      "id": "E10",
+      "title": "xst_post with approval creates one post and bills $0.015",
+      "ok": true,
+      "ms": 22,
+      "detail": {
+        "note": "tweet 1900000000000000001 $0.015"
+      }
+    },
+    {
+      "id": "E11",
+      "title": "a URL post hits the $0.200 surcharge gate, then settles at $0.200 when confirmed",
+      "ok": true,
+      "ms": 27,
+      "detail": {
+        "note": "gated then sent at $0.2"
+      }
+    },
+    {
+      "id": "E12",
+      "title": "5xx responses are retried and the read still succeeds",
+      "ok": true,
+      "ms": 3187,
+      "detail": {
+        "note": "succeeded after two 500s in 3187ms"
+      }
+    },
+    {
+      "id": "E13",
+      "title": "429 with x-rate-limit-reset is honoured: wait, then the retry succeeds",
+      "ok": true,
+      "ms": 15051,
+      "detail": {
+        "note": "429 handled, retry after 15050ms (retry-after 30s capped at 15s)"
+      }
+    },
+    {
+      "id": "E14",
+      "title": "events.json keeps a strictly increasing sequence and the expected kinds",
+      "ok": true,
+      "ms": 2,
+      "detail": {
+        "note": "12 events, kinds=search/post/error/read",
+        "newest_seq": 12,
+        "oldest_seq": 1,
+        "kinds": [
+          "search",
+          "search",
+          "post",
+          "error",
+          "post",
+          "error",
+          "read",
+          "read",
+          "search",
+          "read",
+          "read",
+          "read"
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "title": "activity paginates by cursor without overlap",
+      "ok": true,
+      "ms": 1,
+      "detail": {
+        "note": "total=12, page2=3, cursor=10"
+      }
+    },
+    {
+      "id": "E16",
+      "title": "activity filters by kind",
+      "ok": true,
+      "ms": 0,
+      "detail": {
+        "note": "posts=2, errors=2"
+      }
+    },
+    {
+      "id": "E17",
+      "title": "xst_activity renders the same page the panel reads",
+      "ok": true,
+      "ms": 1,
+      "detail": {
+        "note": "5/12, first \"Searched X for \"mock\" and read 1 posts.\""
+      }
+    },
+    {
+      "id": "E18",
+      "title": "no token material appears in events.json, usage.json or tool output",
+      "ok": true,
+      "ms": 3,
+      "detail": {
+        "note": "scanned events.json, usage.json + state + activity; auth.json 0600; 2 secrets checked"
+      }
+    },
+    {
+      "id": "E19",
+      "title": "disconnect clears the grant but keeps the activity log",
+      "ok": true,
+      "ms": 6,
+      "detail": {
+        "note": "state=disconnected, events 12 -> 13"
+      }
+    }
+  ]
+}

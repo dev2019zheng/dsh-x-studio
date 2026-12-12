@@ -1,0 +1,9 @@
+{
+  "mock-empty": { "mode": "empty" },
+  "mock-all": { "mode": "all" },
+  "mock-many": { "mode": "many", "count": 25 },
+  "mock-error": { "mode": "error" },
+  "has:links": { "mode": "links" },
+  "from:alice": { "mode": "author", "username": "alice" },
+  "from:bob": { "mode": "author", "username": "bob" }
+}

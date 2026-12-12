@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "seq": 13,
+  "dropped": 0,
+  "items": [
+    {
+      "id": "evt_13_mxk4e9ne",
+      "seq": 13,
+      "kind": "read",
+      "created_at": "2026-12-12T07:55:34.874Z",
+      "ok": true,
+      "status": "ok",
+      "summary": "Disconnected the account; history kept.",
+      "cost_estimate": {
+        "usd": 0,
+        "breakdown": []
+      },
+      "query": "disconnect",
+      "mock": true
+    },
+    {
+      "id": "evt_12_mxk4e9n1",
+      "seq": 12,
+      "kind": "search",
+      "created_at": "2026-12-12T07:55:34.861Z",
+      "ok": true,
+      "status": "ok",
+      "summary": "Searched X for \"mock\" and read 1 posts.",
+      "cost_estimate": {
+        "usd": 0,
+        "breakdown": [],
+        "deduped": [
+          "1900000000000000110"
+        ],
+        "estimated_before": 10
+      },
+      "query": "mock",
+      "tweet_ids": [
+        "1900000000000000110"
+      ],
+      "mock": true
+    },
+    {
+      "id": "evt_11_mxk4dy0s",
+      "seq": 11,
+      "kind": "search",
+      "created_at": "2026-12-12T07:55:19.804Z",
+      "ok": true,
+      "status": "ok",
+      "summary": "Searched X for \"mock\" and read 1 posts.",
+      "cost_estimate": {
+        "usd": 0,
+        "breakdown": [],
+        "deduped": [
+          "1900000000000000110"
+        ],
+        "estimated_before": 10
+      },
+      "query": "mock",
+      "tweet_ids": [
+        "1900000000000000110"
+      ],
+      "mock": true
+    },
+    {
+      "id": "evt_10_mxk4dvkf",
+      "seq": 10,
+      "kind": "post",
+      "created_at": "2026-12-12T07:55:16.623Z",
+      "ok": true,
+      "status": "ok",
+      "summary": "Posted \"link https://example.com/x\" ($0.200).",
+      "cost_estimate": {
+        "usd": 0.2,
+        "breakdown": [
+          {
+            "unit": "post_create_with_url",
+            "count": 1,
+            "unit_usd": 0.2
+          }
+        ],
+        "reason": "url_surcharge",
+        "multiplier": 13.33
+      },
+      "query": "POST /2/tweets",
+      "tweet_ids": [
+        "1900000000000000002"
+      ],
+      "request_id": "mock-9",
+      "mock": true
+    },
+    {
+      "id": "evt_9_mxk4dvju",
+      "seq": 9,
+      "kind": "error",
+      "created_at": "2026-12-12T07:55:16.602Z",
+      "ok": false,
+      "status": "failed",
+      "summary": "Post blocked for cost confirmation: a link makes it $0.200 instead of $0.015.",
+      "cost_estimate": {
+        "usd": 0,
+        "breakdown": []
+      },
+      "query": "POST /2/tweets",
+      "mock": true,
+      "meta": {
+        "estimate_usd": 0.2,
+        "multiplier": 13.33
+      },
+      "error": {
+        "code": "XST_COST_CONFIRMATION_REQUIRED",
+        "message": "This post contains a URL and costs the surcharge price; repeat with confirm_cost: true."
+      }
+    },
+    {
+      "id": "evt_8_mxk4dvjn",
+      "seq": 8,
+      "kind": "post",
+      "created_at": "2026-12-12T07:55:16.595Z",
+      "ok": true,
+      "status": "ok",
+      "summary": "Posted \"e2e allow path\" ($0.015).",
+      "cost_estimate": {
+        "usd": 0.015,
+        "breakdown": [
+          {
+            "unit": "post_create",
+            "count": 1,
+            "unit_usd": 0.015
+          }
+        ]
+      },
+      "query": "POST /2/tweets",
+      "tweet_ids": [
+        "1900000000000000001"
+      ],
+      "request_id": "mock-8",
+      "mock": true
+    },
+    {
+      "id": "evt_7_mxk4dviu",
+      "seq": 7,
+      "kind": "error",
+      "created_at": "2026-12-12T07:55:16.566Z",
+      "ok": false,
+      "status": "failed",
+      "summary": "Post not sent: approval was denied.",
+      "cost_estimate": {
+        "usd": 0,
+        "breakdown": []
+      },
+      "query": "POST /2/tweets",
+      "mock": true,
+      "error": {
+        "code": "XST_APPROVAL_REJECTED",
+        "message": "Approval outcome: denied"
+      }
+    },
+    {
+      "id": "evt_6_mxk4dvib",
+      "seq": 6,
+      "kind": "read",
+      "created_at": "2026-12-12T07:55:16.547Z",
+      "ok": true,
+      "status": "ok",
+      "summary": "Read 4 posts from users/me/tweets.",
+      "cost_estimate": {
+        "usd": 0.002,
+        "breakdown": [
+          {
+            "unit": "owned_post_read",
+            "count": 2,
+            "unit_usd": 0.001
+          }
+        ],
+        "deduped": [
+          "1900000000000000110",
+          "1900000000000000107"
+        ],
+        "estimated_before": 10
+      },
+      "query": "users/me/tweets",
+      "tweet_ids": [
+        "1900000000000000110",
+        "1900000000000000109",
+        "1900000000000000107",
+        "1900000000000000104"
+      ],
+      "user_ids": [
+        "1234567890"
+      ],
+      "mock": true
+    },
+    {
+      "id": "evt_5_mxk4dvhn",
+      "seq": 5,
+      "kind": "read",
+      "created_at": "2026-12-12T07:55:16.523Z",
+      "ok": true,
+      "status": "ok",
+      "summary": "Pulled 5 posts from the home timeline.",
+      "cost_estimate": {
+        "usd": 0.004,
+        "breakdown": [
+          {
+            "unit": "owned_post_read",
+            "count": 4,
+            "unit_usd": 0.001
+          }
+        ],
+        "deduped": [
+          "1900000000000000110"
+        ],
+        "estimated_before": 10
+      },
+      "query": "timeline/own",
+      "tweet_ids": [
+        "1900000000000000110",
+        "1900000000000000108",
+        "1900000000000000107",
+        "1900000000000000106",
+        "1900000000000000105"
+      ],
+      "user_ids": [
+        "1234567890"
+      ],
+      "mock": true
+    },
+    {
+      "id": "evt_4_mxk4dvgx",
+      "seq": 4,
+      "kind": "search",
+      "created_at": "2026-12-12T07:55:16.497Z",
+      "ok": true,
+      "status": "ok",
+      "summary": "Searched X for \"mock\" and read 1 posts.",
+      "cost_estimate": {
+        "usd": 0.005,
+        "breakdown": [
+          {
+            "unit": "post_read",
+            "count": 1,
+            "unit_usd": 0.005
+          }
+        ],
+        "estimated_before": 10
+      },
+      "query": "mock",
+      "tweet_ids": [
+        "1900000000000000110"
+      ],
+      "mock": true
+    },
+    {
+      "id": "evt_3_mxk4dvg7",
+      "seq": 3,
+      "kind": "read",
+      "created_at": "2026-12-12T07:55:16.471Z",
+      "ok": true,
+      "status": "ok",
+      "summary": "Read the account @mockdev.",
+      "cost_estimate": {
+        "usd": 0.01,
+        "breakdown": [
+          {
+            "unit": "user_read",
+            "count": 1,
+            "unit_usd": 0.01
+          }
+        ]
+      },
+      "query": "users/me",
+      "user_ids": [
+        "1234567890"
+      ],
+      "mock": true
+    },
+    {
+      "id": "evt_2_mxk4dves",
+      "seq": 2,
+      "kind": "read",
+      "created_at": "2026-12-12T07:55:16.420Z",
+      "ok": true,
+      "status": "ok",
+      "summary": "Read the account @mockdev.",
+      "cost_estimate": {
+        "usd": 0.01,
+        "breakdown": [
+          {
+            "unit": "user_read",
+            "count": 1,
+            "unit_usd": 0.01
+          }
+        ]
+      },
+      "query": "users/me",
+      "user_ids": [
+        "1234567890"
+      ],
+      "mock": true
+    },
+    {
+      "id": "evt_1_mxk4dvdo",
+      "seq": 1,
+      "kind": "read",
+      "created_at": "2026-12-12T07:55:16.380Z",
+      "ok": true,
+      "status": "ok",
+      "summary": "Connected an account (tweet.read tweet.write users.read offline.access).",
+      "cost_estimate": {
+        "usd": 0,
+        "breakdown": []
+      },
+      "query": "oauth",
+      "mock": true
+    }
+  ]
+}
