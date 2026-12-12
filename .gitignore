@@ -2,3 +2,4 @@ node_modules/
 lib/
 *.log
 .xst-e2e/
+*.tgz
