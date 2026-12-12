@@ -14,25 +14,36 @@
 
 前置：DSH `0.2.2-rc.5`（web profile）、Node ≥ 22。
 
+### 0. 取源码并构建
+
+```bash
+git clone https://github.com/dev2019zheng/dsh-x-studio.git
+cd dsh-x-studio
+npm install
+npm run build     # 产出 lib/index.js、lib/client.js、lib/mock/*
+```
+
+`lib/` 不入库，必须先本地构建，否则 `link:` 安装会找不到入口。
+
 ### 方式 A：插件管理器（推荐，GUI 或 agent 工具）
 
 ```text
-plugin_manager install_bundle  target="link:/home/node/dsh-work/x-studio"
+plugin_manager install_bundle  target="link:/path/to/dsh-x-studio"
 ```
 
-返回 `"application":"applied"` 即装好并已激活；返回 `failed` 或 `pending (waiting for services: …)` 说明依赖没满足，看第 6 节。
+把 `/path/to/dsh-x-studio` 换成本机克隆目录。返回 `"application":"applied"` 即装好并已激活；返回 `failed` 或 `pending (waiting for services: …)` 说明依赖没满足，看第 6 节。
 
 ### 方式 B：CLI
 
 ```bash
-dsh plugin --profile web add link:/home/node/dsh-work/x-studio
+dsh plugin --profile web add link:/path/to/dsh-x-studio
 ```
 
 随后确认 `~/.dsh/profiles/web/package.json` 里两处都出现了 `dsh-x-studio`：
 
 ```json
 { "dsh": { "profile": { "bundles": ["…", "dsh-x-studio"] } },
-  "dependencies": { "dsh-x-studio": "link:/home/node/dsh-work/x-studio" } }
+  "dependencies": { "dsh-x-studio": "link:/path/to/dsh-x-studio" } }
 ```
 
 `bundles` 是**有序的 patch 层列表**，没有它 Host 条目不会实例化。
